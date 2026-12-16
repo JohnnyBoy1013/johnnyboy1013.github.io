@@ -1,7 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-  <defs><linearGradient id="s" x2=".88" y2=".8"><stop stop-color="#5886ff"/><stop offset="1" stop-color="#1847db"/></linearGradient></defs>
-  <g transform="rotate(-34 24 24)" stroke="url(#s)" stroke-width="2.35">
-    <circle cx="24" cy="24" r="17.5"/><ellipse cx="24" cy="24" rx="17.5" ry="10.4"/><ellipse cx="24" cy="24" rx="22.8" ry="5.3"/>
+  <defs>
+    <linearGradient id="shell" x1=".15" y1=".05" x2=".65" y2="1">
+      <stop stop-color="#8db5ff"/><stop offset="1" stop-color="#315ce6"/>
+    </linearGradient>
+    <linearGradient id="path" gradientUnits="userSpaceOnUse" x1="8.7" y1="28.9" x2="32" y2="8">
+      <stop stop-color="#1646cf"/><stop offset=".53" stop-color="#1e63ef"/><stop offset="1" stop-color="#00a294"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(12 24 25)">
+    <circle cx="24" cy="25" r="18.6" stroke="url(#shell)" stroke-width="2.95"/>
+    <ellipse cx="24" cy="25" rx="22.6" ry="5.35" stroke="#769bf7" stroke-width="2.2"/>
+    <path d="M8.7 28.9C14 30.8 24.6 30.9 29.5 29.9C38.8 28 34.7 12.7 24 7.4" stroke="url(#path)" stroke-width="4.1" stroke-linecap="round"/>
+    <circle cx="30" cy="29.4" r="3.1" fill="white" stroke="#1766e5" stroke-width="2.1"/>
+    <circle cx="8.7" cy="28.9" r="4.5" fill="#143cb1" stroke="white" stroke-width="1.8"/>
+    <path d="M24 .85Q25.6 5.85 31.3 7Q25.6 8.2 24 14Q22.55 8.2 16.7 7Q22.4 5.8 24 .85Z" fill="#f59a09" stroke="#fff" stroke-linejoin="round" stroke-width="1.2"/>
   </g>
-  <circle cx="40.8" cy="9.9" r="4.4" fill="#2555e8" stroke="#fff" stroke-width="1.8"/>
 </svg>
