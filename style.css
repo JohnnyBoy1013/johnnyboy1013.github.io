@@ -66,9 +66,7 @@ nav a:hover{color:var(--accent)}
 .paper-links>a:hover{border-color:#b7a9dc;background:var(--soft);color:#554391}
 .paper-links svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .paper-links img{width:16px;height:16px;flex:none}
-.paper-links a:last-child img{width:20px;height:20px;border-radius:3px}
-.paper-link-pending{color:#8a8595;background:#f8f7fa}
-.paper-link-pending small{font-size:11px;font-weight:500;color:#9a95a5}
+.paper-links>:last-child img{width:20px;height:20px;border-radius:3px}
 .paper-copy h3{font:700 28px/1.15 "Crimson Text",Georgia,serif;letter-spacing:-.01em;margin:0 0 8px}
 .authors{font-size:15px;color:#837e92;margin-bottom:10px!important}
 .authors strong{color:var(--accent)}
@@ -99,7 +97,7 @@ nav a:hover{color:var(--accent)}
 footer{text-align:center;font-size:14px;color:#a09bac}
 @media(min-width:1121px) and (max-width:1279px){
   .paper-links{padding-inline-end:0;gap:7px;font-size:13px}
-  .paper-links>a{padding-inline:5px;gap:4px}
+  .paper-links>*{padding-inline:5px;gap:4px}
 }
 @media(max-width:1120px){.paper-card{grid-template-columns:1fr;gap:0}.paper-copy{padding:22px 4px 4px}}
 @media(max-width:1020px){.page-grid,.header-inner{gap:38px;grid-template-columns:245px minmax(0,1fr)}.profile h1{font-size:34px}nav{gap:16px}}
