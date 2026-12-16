@@ -6,8 +6,8 @@
   <meta name="description" content="Kai Lv — computer vision researcher at Wuhan University. Research in 3D scene reconstruction, articulated objects, and embodied AI.">
   <title>Kai Lv's Personal Page</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
-  <link rel="stylesheet" href="style.css?v=19">
-  <script src="script.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=20">
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -65,6 +65,10 @@
         <p class="section-kicker">02 / Updates</p>
         <h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 0 1-2-2V4zm13 4h3v10a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h5"/></svg> News</h2>
         <div class="news-item">
+          <time class="news-date" datetime="2026-12">2026.12</time>
+          <p><span aria-hidden="true">🎉</span> Launched <a href="https://johnnyboy1013.github.io/leshell-project/">LeShell</a>, our project on visual planning with a frozen world model.</p>
+        </div>
+        <div class="news-item">
           <time class="news-date" datetime="2026-09">2026.09</time>
           <p><span aria-hidden="true">🎉</span> Launched ArticuTable, our project on interactive 3D tabletop scene reconstruction.</p>
         </div>
@@ -80,8 +84,29 @@
             <p class="section-kicker">03 / Selected work</p>
             <h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg> Research</h2>
           </div>
-          <span class="section-count">01 project</span>
+          <span class="section-count">02 projects</span>
         </div>
+
+        <article id="leshell" class="paper-card">
+          <div class="paper-media" tabindex="0" role="button" aria-label="Play or pause four LeShell rollouts and their trajectories on the Gaussian shell" aria-pressed="false">
+            <img class="paper-poster" src="assets/leshell-poster.webp" alt="" aria-hidden="true">
+            <canvas width="1152" height="648" aria-hidden="true"></canvas>
+            <video muted loop playsinline preload="none" hidden aria-hidden="true">
+              <source src="assets/leshell-rollouts.webm" type="video/webm">
+              <source src="assets/leshell-rollouts.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="paper-copy">
+            <h3><a href="https://johnnyboy1013.github.io/leshell-project/">LeShell: Planning on the Gaussian Shell of LeWorldModel</a></h3>
+            <p class="authors"><strong>Kai Lv</strong>, Heng Fan, Xingping Dong</p>
+            <div class="paper-links">
+              <a href="https://johnnyboy1013.github.io/leshell-project/#rollouts" target="_blank" rel="noopener noreferrer" aria-label="Explore the LeShell demo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="m10 8 6 4-6 4z"/></svg>Demo</a>
+              <a href="https://johnnyboy1013.github.io/leshell-project/#method" target="_blank" rel="noopener noreferrer" aria-label="Read about the LeShell method"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="5" rx="1.5"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="5" rx="1.2"/><rect x="16" y="16" width="6" height="5" rx="1.2"/></svg>Method</a>
+              <a href="https://johnnyboy1013.github.io/leshell-project/#results" target="_blank" rel="noopener noreferrer" aria-label="View LeShell results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v17h18M8 16v-5m5 5V5m5 11V8"/></svg>Results</a>
+              <a href="https://johnnyboy1013.github.io/leshell-project/" target="_blank" rel="noopener noreferrer" aria-label="Open the LeShell project page"><img src="assets/leshell-icon.svg" alt="" width="20" height="20">Project Page</a>
+            </div>
+          </div>
+        </article>
 
         <article class="paper-card">
           <div class="paper-media" tabindex="0" role="button" aria-label="Play or pause the ArticuTable joint motion video" aria-pressed="false">

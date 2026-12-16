@@ -3,12 +3,11 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-function setup({ readyState = 'loading', idle = true } = {}) {
+function preview() {
   const handlers = {};
   const classes = new Set();
   const attributes = {};
   let draws = 0;
-  let cancelled = false;
   const video = {
     paused: true,
     currentTime: 0,
@@ -26,6 +25,15 @@ function setup({ readyState = 'loading', idle = true } = {}) {
     classList: { add(name) { classes.add(name); }, remove(name) { classes.delete(name); } },
     setAttribute(name, value) { attributes[name] = value; },
   };
+  return { media, video, handlers, classes, attributes,
+    get draws() { return draws; } };
+}
+
+function setup({ readyState = 'loading', idle = true, reduced = false } = {}) {
+  const previews = [preview(), preview()];
+  const handlers = {};
+  const cancelled = [];
+  let nextFrame = 0;
   const year = { textContent: '' };
   const widget = {
     dataset: { src: 'https://statable.com/widget.js', id: '3384626' },
@@ -39,9 +47,11 @@ function setup({ readyState = 'loading', idle = true } = {}) {
   };
   const document = {
     readyState,
-    querySelector(selector) {
-      return selector === '.paper-media' ? media : selector === '#year' ? year : visitorDetails;
+    querySelectorAll(selector) {
+      assert.equal(selector, '.paper-media');
+      return previews.map(item => item.media);
     },
+    querySelector(selector) { return selector === '#year' ? year : visitorDetails; },
     createElement() { return { dataset: {} }; },
   };
   const window = {
@@ -55,32 +65,32 @@ function setup({ readyState = 'loading', idle = true } = {}) {
   vm.runInNewContext(fs.readFileSync(__dirname + '/script.js', 'utf8'), {
     document,
     window,
-    matchMedia: () => ({ matches: false }),
-    requestAnimationFrame: () => 1,
-    cancelAnimationFrame: () => { cancelled = true; },
+    matchMedia: () => ({ matches: reduced }),
+    requestAnimationFrame: () => ++nextFrame,
+    cancelAnimationFrame: id => cancelled.push(id),
     Date,
   });
-  return { handlers, classes, attributes, video, year, widget, visitorDetails,
-    get draws() { return draws; }, get cancelled() { return cancelled; } };
+  return { previews, handlers, year, widget, visitorDetails, cancelled };
 }
 
 test('hover plays the muted preview and leaving restores the poster', async () => {
   const page = setup();
-  const { handlers, classes, attributes, video, year, widget, visitorDetails } = page;
-  handlers.pointerenter({ pointerType: 'mouse' });
+  const { handlers, year, widget, visitorDetails } = page;
+  const { classes, attributes, video, handlers: controls } = page.previews[0];
+  controls.pointerenter({ pointerType: 'mouse' });
   await Promise.resolve();
   assert.equal(video.paused, false);
   assert.equal(attributes['aria-pressed'], 'true');
   assert.equal(classes.has('is-playing'), true);
-  assert.equal(page.draws, 1);
+  assert.equal(page.previews[0].draws, 1);
 
   video.currentTime = 3;
-  handlers.pointerleave({ pointerType: 'mouse' });
+  controls.pointerleave({ pointerType: 'mouse' });
   assert.equal(video.paused, true);
   assert.equal(video.currentTime, 0);
   assert.equal(attributes['aria-pressed'], 'false');
   assert.equal(classes.has('is-playing'), false);
-  assert.equal(page.cancelled, true);
+  assert.deepEqual(page.cancelled, [1]);
   assert.equal(year.textContent, new Date().getFullYear());
 
   handlers['visitor-toggle']();
@@ -117,4 +127,23 @@ test('already loaded pages schedule preloading with a timer when idle callbacks 
   handlers.timer();
   assert.equal(widget.replacements, 1);
   assert.equal(visitorDetails.open, false);
+});
+
+test('each project controls its own preview, including keyboard and reduced motion', async () => {
+  const { previews: [first, second] } = setup({ reduced: true });
+  first.handlers.pointerenter({ pointerType: 'mouse' });
+  assert.equal(first.video.paused, true);
+  second.handlers.keydown({ key: 'Enter', preventDefault() {} });
+  await Promise.resolve();
+  assert.equal(first.draws, 0);
+  assert.equal(second.draws, 1);
+  assert.equal(second.attributes['aria-pressed'], 'true');
+  first.handlers.click();
+  await Promise.resolve();
+  second.handlers.blur();
+  assert.equal(second.video.paused, true);
+  assert.equal(first.video.paused, false);
+  assert.equal(first.attributes['aria-pressed'], 'true');
+  first.handlers.click();
+  assert.equal(first.video.paused, true);
 });
