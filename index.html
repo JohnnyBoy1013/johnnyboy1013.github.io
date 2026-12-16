@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kai Lv — computer vision researcher at Wuhan University. Research in 3D scene reconstruction, articulated objects, and embodied AI.">
+  <meta name="description" content="Kai Lv studies 3D vision and embodied AI at Wuhan University, with a focus on visual planning with JEPA world models and interactive 3D scene reconstruction.">
   <title>Kai Lv's Personal Page</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <script src="script.js?v=5" defer></script>
 </head>
 <body>
@@ -46,7 +46,7 @@
         <ul>
           <li>3D Vision</li>
           <li>Real2Sim</li>
-          <li>Image Editing</li>
+          <li>JEPA World Models</li>
           <li>Few-shot Learning</li>
           <li>Semi-supervised Learning</li>
         </ul>
@@ -58,7 +58,7 @@
         <p class="section-kicker">01 / Introduction</p>
         <h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg> About me</h2>
         <p>I am a second-year M.S. student in Computer Science and Technology at <a href="https://www.whu.edu.cn/">Wuhan University</a>, where I am advised by <a href="https://xingpingdong.github.io/" target="_blank" rel="noopener noreferrer">Prof. Xingping Dong</a> and <a href="https://hengfan2010.github.io/" target="_blank" rel="noopener noreferrer">Prof. Heng Fan</a>.</p>
-        <p>My research interests include 3D vision, Real2Sim, image editing, few-shot learning, and semi-supervised learning. My recent work explores reconstructing interactive, simulation-ready 3D scenes from a single image, with a focus on articulated objects and scene-level consistency.</p>
+        <p>My research focuses on 3D vision and embodied AI. In <a class="leshell-name" href="#leshell">LeShell</a>, we use a frozen JEPA world model to plan actions given a start image and a goal image. In <a href="#articutable">ArticuTable</a>, we reconstruct interactive, simulation-ready 3D tabletop scenes from a single image.</p>
       </section>
 
       <section id="news" class="section">
@@ -66,7 +66,7 @@
         <h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 0 1-2-2V4zm13 4h3v10a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h5"/></svg> News</h2>
         <div class="news-item">
           <time class="news-date" datetime="2026-12">2026.12</time>
-          <p><span aria-hidden="true">🎉</span> Launched <a href="https://johnnyboy1013.github.io/leshell-project/">LeShell</a>, our project on visual planning with a frozen world model.</p>
+          <p><span aria-hidden="true">🎉</span> Launched <a class="leshell-name" href="https://johnnyboy1013.github.io/leshell-project/">LeShell</a>, our project on visual planning with a frozen world model.</p>
         </div>
         <div class="news-item">
           <time class="news-date" datetime="2026-09">2026.09</time>
@@ -97,18 +97,18 @@
             </video>
           </div>
           <div class="paper-copy">
-            <h3>LeShell: Planning on the Gaussian Shell of LeWorldModel</h3>
+            <h3><span class="leshell-name">LeShell</span>: Planning on the Gaussian Shell of LeWorldModel</h3>
             <p class="authors"><strong>Kai Lv</strong>, Heng Fan, Xingping Dong</p>
             <div class="paper-links">
               <span class="paper-link-pending" role="link" aria-disabled="true" title="Paper coming soon"><img src="assets/arxiv-icon.svg" alt="" width="16" height="16">Paper</span>
               <span class="paper-link-pending" role="link" aria-disabled="true" title="Code coming soon"><img src="assets/github-icon.svg" alt="" width="16" height="16">Code</span>
-              <span class="paper-link-pending" role="link" aria-disabled="true" title="Checkpoints coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Ckpt</span>
+              <span class="paper-link-pending" role="link" aria-disabled="true" title="Checkpoints coming soon"><img src="assets/huggingface-icon.svg" alt="" width="16" height="16">Ckpt</span>
               <span class="paper-link-pending" role="link" aria-disabled="true" title="Project page"><img src="assets/leshell-icon.svg" alt="" width="20" height="20">Project Page</span>
             </div>
           </div>
         </article>
 
-        <article class="paper-card">
+        <article id="articutable" class="paper-card">
           <div class="paper-media" tabindex="0" role="button" aria-label="Play or pause the ArticuTable joint motion video" aria-pressed="false">
             <img class="paper-poster" src="assets/articutable-poster.webp" alt="" aria-hidden="true">
             <canvas width="960" height="540" aria-hidden="true"></canvas>

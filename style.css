@@ -42,6 +42,7 @@ nav a:hover{color:var(--accent)}
 .section p{margin:0 0 14px}
 .about-section p:not(.section-kicker){font:19px/1.7 "Times New Roman",Times,serif;color:#49465c}
 .about-section a,.news-item a{color:var(--accent);border-bottom:1px solid #c8bee7}
+.section .leshell-name{color:#184edf;border-color:#b2c8ff}
 .news-item{display:grid;grid-template-columns:90px minmax(0,1fr);gap:24px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--line)}
 .news-item:last-child{border-bottom:0}
 .news-date,.news-item p{font:400 17px/1.5 Kalam,cursive;color:var(--muted)}
@@ -64,7 +65,6 @@ nav a:hover{color:var(--accent)}
 .paper-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(max-content,1.2fr);gap:10px;padding-inline-end:16px;margin-top:4px;color:var(--accent);font-size:14px;font-weight:700}
 .paper-links>a,.paper-link-pending{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:5px 8px;border:1px solid #e3ddec;border-radius:8px;background:#faf8fe;white-space:nowrap;line-height:1.2}
 .paper-links>a:hover{border-color:#b7a9dc;background:var(--soft);color:#554391}
-.paper-links svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .paper-links img{width:16px;height:16px;flex:none}
 .paper-links>:last-child img{width:20px;height:20px;border-radius:3px}
 .paper-copy h3{font:700 28px/1.15 "Crimson Text",Georgia,serif;letter-spacing:-.01em;margin:0 0 8px}
