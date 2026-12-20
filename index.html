@@ -8,6 +8,11 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
   <link rel="stylesheet" href="style.css?v=22">
   <script src="script.js?v=5" defer></script>
+  <!-- Only explicit LeShell events belong in the project analytics. -->
+  <script async src="https://cloud.umami.is/script.js"
+          data-website-id="85d90b65-1fe0-40f1-a109-873ff413c08a" data-tag="LeShell" data-auto-pageview="false"
+          data-domains="johnnyboy1013.github.io" data-do-not-track="true"
+          data-exclude-search="true" data-exclude-hash="true"></script>
 </head>
 <body>
   <header class="site-header">
@@ -67,7 +72,7 @@
         <h2><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 0 1-2-2V4zm13 4h3v10a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h5"/></svg> News</h2>
         <div class="news-item">
           <time class="news-date" datetime="2026-12">2026.12</time>
-          <p><span aria-hidden="true">🎉</span> Our paper <a class="leshell-name" href="https://johnnyboy1013.github.io/leshell-project/">LeShell</a> on visual planning with a frozen world model is now on <a href="https://arxiv.org/abs/2612.27309">arXiv</a>.</p>
+          <p><span aria-hidden="true">🎉</span> Our paper <a class="leshell-name" href="https://johnnyboy1013.github.io/leshell-project/" data-umami-event="leshell-project-click" data-umami-event-source="personal-news">LeShell</a> on visual planning with a frozen world model is now on <a href="https://arxiv.org/abs/2612.27309" data-umami-event="leshell-paper-click" data-umami-event-source="personal-news" data-umami-event-format="abstract">arXiv</a>.</p>
         </div>
         <div class="news-item">
           <time class="news-date" datetime="2026-09">2026.09</time>
@@ -101,10 +106,10 @@
             <h3>LeShell: Planning on the Gaussian Shell of LeWorldModel</h3>
             <p class="authors"><strong>Kai Lv</strong>, Heng Fan, Xingping Dong</p>
             <div class="paper-links">
-              <a href="https://arxiv.org/pdf/2612.27309" target="_blank" rel="noopener noreferrer" aria-label="Read the LeShell paper PDF on arXiv"><img src="assets/arxiv-icon.svg" alt="" width="16" height="16">Paper</a>
-              <a href="https://github.com/JohnnyBoy1013/LeShell" target="_blank" rel="noopener noreferrer" aria-label="View LeShell code on GitHub"><img src="assets/github-icon.svg" alt="" width="16" height="16">Code</a>
-              <a href="https://github.com/JohnnyBoy1013/LeShell/releases/download/v0.1.0/LeShell_checkpoints.zip" target="_blank" rel="noopener noreferrer" aria-label="Download LeShell checkpoints for all four tasks (ZIP)" title="Download checkpoints (ZIP, 27.8 MB)"><img src="assets/huggingface-icon.svg" alt="" width="16" height="16">Ckpt</a>
-              <a href="https://johnnyboy1013.github.io/leshell-project/" target="_blank" rel="noopener noreferrer" aria-label="Visit the LeShell project page"><img src="assets/leshell-icon.svg?v=2" alt="" width="20" height="20">Project Page</a>
+              <a href="https://arxiv.org/pdf/2612.27309" data-umami-event="leshell-paper-click" data-umami-event-source="personal-research" data-umami-event-format="pdf" target="_blank" rel="noopener noreferrer" aria-label="Read the LeShell paper PDF on arXiv"><img src="assets/arxiv-icon.svg" alt="" width="16" height="16">Paper</a>
+              <a href="https://github.com/JohnnyBoy1013/LeShell" data-umami-event="leshell-code-click" data-umami-event-source="personal-research" target="_blank" rel="noopener noreferrer" aria-label="View LeShell code on GitHub"><img src="assets/github-icon.svg" alt="" width="16" height="16">Code</a>
+              <a href="https://github.com/JohnnyBoy1013/LeShell/releases/download/v0.1.0/LeShell_checkpoints.zip" data-umami-event="leshell-checkpoint-click" data-umami-event-source="personal-research" target="_blank" rel="noopener noreferrer" aria-label="Download LeShell checkpoints for all four tasks (ZIP)" title="Download checkpoints (ZIP, 27.8 MB)"><img src="assets/huggingface-icon.svg" alt="" width="16" height="16">Ckpt</a>
+              <a href="https://johnnyboy1013.github.io/leshell-project/" target="_blank" data-umami-event="leshell-project-click" data-umami-event-source="personal-research" rel="noopener noreferrer" aria-label="Visit the LeShell project page"><img src="assets/leshell-icon.svg?v=2" alt="" width="20" height="20">Project Page</a>
             </div>
           </div>
         </article>
