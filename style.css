@@ -28,6 +28,10 @@ nav a:hover{color:var(--accent)}
 .profile-rule{width:48px;height:1px;background:#d9d4e4;margin:22px auto}
 .contact,.location{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--muted);font-size:15px;margin:9px 0;white-space:nowrap}
 .contact svg,.location svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
+.cv-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:254px;margin:17px auto 0}
+.cv-links a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border:1px solid #e3ddec;border-radius:8px;background:#faf8fe;color:var(--accent);font-size:14px;font-weight:600}
+.cv-links a:hover,.cv-links a:focus-visible{background:var(--soft);border-color:#b7aad6}
+.cv-links svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 .interest-box{margin-top:26px;padding:20px 22px;background:var(--soft);border-radius:11px;color:var(--muted)}
 .interest-box h2{display:flex;align-items:center;gap:8px;font:700 20px/1.2 "Crimson Text",Georgia,serif;color:var(--ink);margin:0 0 12px}
 .interest-box h2 svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:1.8}
